@@ -73,7 +73,7 @@ Terraria Editor 用来读取和修改 Terraria 玩家存档 `.plr`。它把玩�
 ## 安全与兼容性
 
 - 支持 Terraria **1.4.6 玩家文件 v326（Android）** 与 **v329（PC）**，二者均为 AES-128-CBC/PKCS#7 加密外壳，自动处理尾随零。
-- 仅支持 `.plr` 玩家文件；**不显示、不解析、不编辑** `.wld` 世界文件、`.map`、TShok 或其他模组格式。
+- 目前仅支持 `.plr` 玩家文件。
 - 修改难度、队伍、永久强化只改变角色字段，不会转换世界，也不保证游戏成就或联机状态同步。
 - 物品 / 修饰词名录、增益名称及格式资料来自 TEdit（MS-PL）；物品贴图为 Terraria Wiki 的 CC BY-NC-SA 4.0 资源；详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSES/](LICENSES/)。
 - Terraria 是 Re-Logic 的商标与作品。**Terraria Editor 是非官方社区工具，与 Re-Logic 没有关联，也未获其认可或授权。**
