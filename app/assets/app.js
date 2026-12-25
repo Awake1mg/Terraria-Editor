@@ -58,7 +58,6 @@
     { key: 'pants', name: '裤子' },
     { key: 'shoe', name: '鞋子' }
   ];
-  const COLOR_ORDER = COLOR_META.map((c) => c.key);
   const TABS = [
     { id: 'overview', name: '概览', image: 'tab_overview.png' },
     { id: 'inventory', name: '背包', image: 'tab_inventory.png' },
@@ -113,7 +112,6 @@
 
   const ICONS = {
     folder: '<path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3l2 2.2h7A2.5 2.5 0 0 1 20.5 9.7v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/>',
-    save: '<path d="M5 3.5h11l3 3v12A2.5 2.5 0 0 1 16.5 21h-11A2.5 2.5 0 0 1 3 18.5v-13A2 2 0 0 1 5 3.5z"/><path d="M7.5 3.5v5h8v-5M7 21v-7.5h10V21"/>',
     undo: '<path d="M8.5 7 4 11.5 8.5 16"/><path d="M4.5 11.5h9.3a5.2 5.2 0 0 1 0 10.4H11"/>',
     sparkles: '<path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8zM5 15l.6 1.5L7 17l-1.4.5L5 19l-.6-1.5L3 17l1.4-.5z"/>',
     heart: '<path d="M20.8 5.8a5.1 5.1 0 0 0-7.2 0L12 7.4l-1.6-1.6a5.1 5.1 0 0 0-7.2 7.2L12 21l8.8-8a5.1 5.1 0 0 0 0-7.2z"/>',
@@ -124,15 +122,10 @@
     vest: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />',
     palette: '<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />',
     archive: '<rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" />',
-    flask: '<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" />',
-    grid: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />',
-    sliders: '<path d="M4 7h7M15 7h5M4 17h2M10 17h10"/><circle cx="13" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/>',
-    more: '<circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" />',
     star: '<path d="m12 3.3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     x: '<path d="m6 6 12 12M18 6 6 18"/>',
     search: '<circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/>',
-    edit: '<path d="m4 20 4.3-1 10.6-10.6a2.1 2.1 0 0 0-3-3L5.3 16z"/><path d="m14.5 6.8 3 3"/>',
     trash: '<path d="M4.5 7h15M9 7V4.5h6V7M6.5 7l.9 12.5h9.2L17.5 7M10 10.5v6M14 10.5v6"/>',
     info: '<circle cx="12" cy="12" r="8.7"/><path d="M12 10.8v5.3M12 7.7v.2"/>',
     file: '<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>',
@@ -140,7 +133,6 @@
     alert: '<path d="M12 3.5 21 19.5H3z"/><path d="M12 9v4.5M12 16.7v.2"/>',
     coins: '<ellipse cx="12" cy="6.4" rx="7" ry="3"/><path d="M5 6.4v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.4v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
     user: '<circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.5-3.7 3.1-5.8 7.2-5.8s6.7 2.1 7.2 5.8"/>',
-    arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     chevronRight: '<path d="m9 5.5 6.5 6.5L9 18.5"/>',
     check: '<path d="m5 12.5 4.4 4.4L19 6.8"/>',
     leaf: '<path d="M20 4c-9 0-15 3.2-15 10.2 0 1.5.4 2.8 1.1 3.8C8 15.2 11.3 12 17 10c-4.8 3-8.6 6.3-10.2 10H4"/><path d="M20 4c0 6-1.8 13-8 16"/>',
@@ -156,20 +148,14 @@
     settings: '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" />',
     refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" />',
     arrowLeft: '<path d="M20 12H4M10.5 5.5 4 12l6.5 6.5"/>',
-    book: '<path d="M4 5.5c2.8-.8 5.4-.4 8 1.2 2.6-1.6 5.2-2 8-1.2v13c-2.8-.8-5.4-.4-8 1.2-2.6-1.6-5.2-2-8-1.2z"/><path d="M12 6.7v13"/>',
     contrast: '<circle cx="12" cy="12" r="8.7"/><path d="M12 3.3v17.4A8.7 8.7 0 0 0 12 3.3z" fill="currentColor" stroke="none"/>',
     wrench: '<path d="M14.5 6.2a4.3 4.3 0 0 0-5.8 5.6L3.7 16.8l3.5 3.5 5-5a4.3 4.3 0 0 0 5.6-5.8l-2.6 2.6-2.8-.7-.7-2.8z"/>',
     github: '<path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
-    help: '<circle cx="12" cy="12" r="8.7"/><path d="M9.7 9.2a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2 1-1.2 1.9M12 16.7v.2"/>'
   };
 
   function icon(name, extraClass = '') {
     const path = ICONS[name] || ICONS.info;
     return `<svg class="${extraClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
-  }
-
-  function brandMark() {
-    return `<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M14 18h4v11h-4zM9 6h14v3H9zM5 9h22v4H5zM7 13h18v4H7zM11 17h10v3H11z" opacity=".92"/><path d="M13 4h2v3h-2zM17 4h2v3h-2z" opacity=".55"/><path d="M22 21h2v2h-2zM25 18h2v2h-2zM6 22h2v2H6z" opacity=".5"/><path d="m15.5 8 1.4 2.7 2.9.4-2.1 2 .5 3-2.7-1.5-2.7 1.5.5-3-2.1-2 2.9-.4z" fill="#0d281d"/></svg></span>`;
   }
 
   function hexFromRgb(rgb) {
@@ -243,33 +229,12 @@
   function difficultyOf(id) {
     return DIFFICULTIES.find((d) => d.id === Number(id)) || { id, name: `未知难度 ${id}`, en: '', desc: '' };
   }
-  function teamOf(id) {
-    return TEAMS.find((t) => t.id === Number(id)) || { id, name: `队伍 ${id}` };
-  }
-  function formatPlayTime(ticks) {
-    let seconds = Math.floor(Number(ticks) / 1e7);
-    if (!Number.isFinite(seconds) || seconds < 0) seconds = 0;
-    const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
-    if (h > 0) return `${h} 小时 ${m} 分`;
-    if (m > 0) return `${m} 分 ${s} 秒`;
-    return `${s} 秒`;
-  }
-  function compactPlayTime(ticks) {
-    const seconds = Number(ticks) / 1e7;
-    const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60);
-    if (h > 0) return `${h}h ${m}m`;
-    return `${m}m ${Math.floor(seconds % 60)}s`;
-  }
   function formatDuration(ticks) {
     const total = Math.max(0, Math.round(Number(ticks) / 60));
     const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
     if (h > 0) return `${h} 小时 ${m} 分`;
     if (m > 0) return `${m} 分 ${s} 秒`;
     return `${s} 秒`;
-  }
-  function trimNumber(value, decimals = 2) {
-    if (!Number.isFinite(value)) return '0';
-    return String(Number(value.toFixed(decimals)));
   }
   function getPower(id) {
     return state.player.journeyPowers.find((p) => Number(p.id) === Number(id));
@@ -280,12 +245,6 @@
     if (entry) return entry.float ? Number(entry.value) : Boolean(entry.enabled);
     return meta && meta.type === 'float' ? 0.5 : false;
   }
-  function powerBadgeText(meta) {
-    const value = powerVisual(meta.id);
-    if (meta.type === 'bool') return value ? '已开启' : '未开启';
-    return Number(value).toFixed(2);
-  }
-
   // -------------------------------------------------------------------------
   // App state
   // -------------------------------------------------------------------------
@@ -662,102 +621,6 @@
   }
 
   // -------------------------------------------------------------------------
-  // Welcome screen
-  // -------------------------------------------------------------------------
-
-  function welcomeArtSvg() {
-    return `<svg viewBox="0 0 540 480" role="img" aria-label="Terraria Editor 像素森林与存档卡片插画">
-      <defs>
-        <linearGradient id="artBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17392e"/><stop offset=".55" stop-color="#0c1e19"/><stop offset="1" stop-color="#071310"/></linearGradient>
-        <radialGradient id="artHalo" cx=".5" cy=".48" r=".52"><stop offset="0" stop-color="#5de0a0" stop-opacity=".36"/><stop offset=".55" stop-color="#2b9c74" stop-opacity=".13"/><stop offset="1" stop-color="#0c1e19" stop-opacity="0"/></radialGradient>
-        <linearGradient id="artGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7ffdc"/><stop offset=".45" stop-color="#4fda9b"/><stop offset="1" stop-color="#1f8e68"/></linearGradient>
-        <linearGradient id="artGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe4a0"/><stop offset="1" stop-color="#d69b3e"/></linearGradient>
-        <pattern id="artGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b5e7c9" stroke-opacity=".08" stroke-width="1"/></pattern>
-        <filter id="artSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-      </defs>
-      <rect x="8" y="10" width="524" height="460" rx="34" fill="url(#artBg)" stroke="#b5e7c9" stroke-opacity=".18"/>
-      <rect x="8" y="10" width="524" height="460" rx="34" fill="url(#artGrid)"/>
-      <circle cx="274" cy="214" r="186" fill="url(#artHalo)"/>
-      <circle cx="274" cy="214" r="132" fill="none" stroke="#7ce5af" stroke-opacity=".15" stroke-width="1.5" stroke-dasharray="4 10"/>
-      <circle cx="274" cy="214" r="158" fill="none" stroke="#7ce5af" stroke-opacity=".09" stroke-width="1.5"/>
-      <g opacity=".55" fill="#f3c971"><rect x="82" y="94" width="5" height="5"/><rect x="448" y="118" width="4" height="4"/><rect x="468" y="280" width="6" height="6"/><rect x="118" y="308" width="4" height="4"/><rect x="426" y="64" width="3" height="3"/><rect x="56" y="212" width="3" height="3"/></g>
-      <g opacity=".45" stroke="#6fe0a5" stroke-width="1.5" stroke-linecap="round"><path d="M109 175v12M103 181h12M438 172v10M433 177h10M112 348v10M107 353h10"/></g>
-      <g transform="translate(128 88)">
-        <rect x="98" y="182" width="36" height="118" rx="7" fill="#8a5f35"/><rect x="109" y="182" width="9" height="118" fill="#c78d48" opacity=".7"/>
-        <rect x="74" y="52" width="86" height="44" rx="8" fill="#236e56"/><rect x="41" y="84" width="150" height="52" rx="9" fill="#2f8f6d"/><rect x="60" y="126" width="113" height="44" rx="9" fill="#3bb181"/><rect x="88" y="160" width="59" height="36" rx="8" fill="#51c492"/>
-        <g fill="#a9f5ca" opacity=".62"><rect x="88" y="64" width="20" height="12" rx="2"/><rect x="120" y="72" width="24" height="10" rx="2"/><rect x="56" y="98" width="24" height="14" rx="2"/><rect x="142" y="102" width="28" height="14" rx="2"/><rect x="78" y="138" width="22" height="12" rx="2"/><rect x="122" y="146" width="26" height="12" rx="2"/><rect x="102" y="168" width="18" height="10" rx="2"/></g>
-        <g fill="url(#artGold)"><rect x="154" y="43" width="8" height="24" rx="2"/><rect x="146" y="51" width="24" height="8" rx="2"/><rect x="155" y="43" width="6" height="24" rx="2"/><rect x="146" y="52" width="24" height="6" rx="2"/></g>
-        <g fill="#0d281d" opacity=".5"><rect x="98" y="227" width="36" height="5" rx="2"/><rect x="98" y="264" width="36" height="5" rx="2"/></g>
-      </g>
-      <g transform="translate(286 258) rotate(7 112 73)">
-        <rect x="6" y="12" width="226" height="146" rx="23" fill="#000" opacity=".26" filter="url(#artSoft)"/>
-        <rect x="0" y="0" width="226" height="146" rx="22" fill="#112b23" stroke="#8ce6b6" stroke-opacity=".45"/>
-        <rect x="0" y="0" width="226" height="38" rx="22" fill="#1a4436"/><rect x="0" y="22" width="226" height="16" fill="#1a4436"/>
-        <circle cx="23" cy="19" r="5" fill="#70e5a5"/><circle cx="41" cy="19" r="5" fill="#f3c971" opacity=".8"/><circle cx="59" cy="19" r="5" fill="#6c9cff" opacity=".75"/>
-        <rect x="94" y="13" width="108" height="12" rx="6" fill="#0a1e17" opacity=".65"/>
-        <g transform="translate(22 59)"><rect width="38" height="38" rx="12" fill="#2d8e6c"/><path d="M10 25V14h5v11zM20 27V10h5v17zM15 19h5v5h-5z" fill="#c1f8d9" opacity=".9"/><path d="M18 9h5v4h-5zM18 10h12v4H18z" fill="#d5f8e3" opacity=".85"/></g>
-        <text x="74" y="72" fill="#e7f7ed" font-family="monospace" font-weight="700" font-size="16">relogic</text>
-        <text x="74" y="92" fill="#78dba7" font-family="monospace" font-size="12">version 329</text>
-        <g><rect x="22" y="113" width="69" height="10" rx="5" fill="#76dcae" opacity=".8"/><rect x="101" y="113" width="45" height="10" rx="5" fill="#f3c971" opacity=".6"/><rect x="158" y="113" width="46" height="10" rx="5" fill="#77a6ff" opacity=".55"/></g>
-        <rect x="22" y="132" width="160" height="4" rx="2" fill="#f4fff7" opacity=".14"/>
-      </g>
-      <g transform="translate(72 356)"><rect width="158" height="62" rx="18" fill="#0b1d18" stroke="#a0ddbb" stroke-opacity=".2"/><circle cx="28" cy="31" r="13" fill="#2a8d6c"/><path d="m22 31 4.3 4.3L34 27.5" fill="none" stroke="#d5fbe3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="51" y="28" fill="#d9eee1" font-size="13" font-family="sans-serif" font-weight="700">原档保真校验</text><text x="51" y="45" fill="#7dcda3" font-family="monospace" font-size="10">AES-128 · SHA-256</text></g>
-      <g transform="translate(421 62) rotate(4)"><rect width="54" height="54" rx="17" fill="#1c3a2e" stroke="#f3c971" stroke-opacity=".35"/><path d="m27 12 4.6 9.3 10.3 1.5-7.5 7.3 1.8 10.3L27 35.5l-9.2 4.9 1.8-10.3-7.5-7.3 10.3-1.5z" fill="#f3c971"/></g>
-    </svg>`;
-  }
-
-  function renderWelcome() {
-    return `<section class="welcome">
-      <div class="welcome-copy">
-        <span class="eyebrow">OFFLINE PLAYER SAVE EDITOR</span>
-        <h1>你的泰拉瑞亚角色，<br><em>由你定义。</em></h1>
-        <p class="lead">Terraria Editor 是一款为 Android 打造的本地玩家存档修改器。专为 Terraria 1.4.6 的 329 版玩家文件设计，让属性、背包、装备与外观调整变得清晰而可靠。</p>
-        <div class="welcome-actions">
-          <button class="btn btn-primary btn-lg" data-action="open-file">${icon('folder')}<span>选择一个 .plr 存档</span></button>
-          <span class="privacy-note">${icon('lock')}完全离线 · 无网络权限</span>
-        </div>
-        <div class="feature-chips">
-          <span class="chip">${icon('check')}<b>Terraria 1.4.6</b> · 格式 329</span>
-          <span class="chip">${icon('check')}<b>双向校验</b> · 解析与加密往返</span>
-          <span class="chip">${icon('check')}<b>原档保护</b> · 通过系统“另存为”写回</span>
-          <span class="chip">${icon('sparkles')}<b>6000+</b> 物品中文名录</span>
-        </div>
-      </div>
-      <div class="welcome-art">${welcomeArtSvg()}</div>
-    </section>
-    <section class="feature-row">
-      <article class="feature-card"><div class="feature-icon">${icon('sliders')}</div><h3>该改的，都能改</h3><p>身份与难度、生命魔力、永久强化、背包与装备、外观配色、四类存储、增益和旅途能力。</p></article>
-      <article class="feature-card"><div class="feature-icon">${icon('shield')}</div><h3>稳一点，再稳一点</h3><p>每一项字段都按 329 版结构读写；载入时先验证“解析后再写出”和“重新加密”都与原数据一致。</p></article>
-      <article class="feature-card"><div class="feature-icon">${icon('search')}</div><h3>物品搜中文</h3><p>不必死记物品 ID：搜索“天顶剑”“泰拉刃”或直接输入编号，就能选中要放入槽位的物品。</p></article>
-      <article class="feature-card"><div class="feature-icon">${icon('lock')}</div><h3>文件只在本机</h3><p>没有网络权限，也不会上传存档。你通过 Android 文件选择器明确指定读写的文件。</p></article>
-    </section>
-    <section class="steps-card">
-      <div class="steps-title">四步开始修改<small>建议全程保持游戏关闭</small></div>
-      <div class="steps-grid">
-        <div class="step"><b>1</b><span>备份原始角色文件，或确认游戏云存档已同步。</span></div>
-        <div class="step"><b>2</b><span>点击“打开存档”，选择玩家目录中的 .plr 文件。</span></div>
-        <div class="step"><b>3</b><span>按分类修改字段；每次“保存”只更新内存中的待写内容。</span></div>
-        <div class="step"><b>4</b><span>“另存为 .plr”导出新文件，用它替换原角色再启动游戏。</span></div>
-      </div>
-    </section>`;
-  }
-
-  // -------------------------------------------------------------------------
-  // Hero
-  // -------------------------------------------------------------------------
-
-  function totalItemCount(p) {
-    const groups = [p.inventory, p.armor, p.dye, p.miscEquips, p.miscDyes, p.bank1, p.bank2, p.bank3, p.bank4];
-    return groups.reduce((sum, arr) => sum + arr.filter((item) => item.id !== 0).length, 0);
-  }
-  function favoriteCount(p) {
-    const groups = [p.inventory, p.armor, p.dye, p.bank4];
-    p.loadouts.forEach((loadout) => { groups.push(loadout.armor, loadout.dye); });
-    return groups.reduce((sum, arr) => sum + arr.filter((item) => item.id !== 0 && item.fav).length, 0);
-  }
-  function activeBuffCount(p) { return p.buffs.filter((buff) => buff.id !== 0).length; }
-
-  // -------------------------------------------------------------------------
   // Overview page
   // -------------------------------------------------------------------------
 
@@ -781,11 +644,6 @@
   function upgradeGrid() {
     const flags = state.player.flags;
     return `<div class="upgrade-grid">${UPGRADES.map((u) => `<button type="button" class="upgrade-card ${flags[u.key] ? 'on' : ''}" data-action="toggle-flag" data-key="${u.key}" aria-pressed="${flags[u.key] ? 'true' : 'false'}" title="点击切换：${esc(u.title)}"><span class="upgrade-icon">${spriteImg(u.itemId, 'upgrade-item-sprite') || icon(u.icon)}</span><span class="upgrade-copy"><span class="upgrade-title">${esc(u.title)}</span><span class="upgrade-desc">${esc(u.desc)}</span></span><span class="sw" aria-hidden="true"></span></button>`).join('')}</div>`;
-  }
-
-  function flowRow(label, used, total, tone = '') {
-    const pct = total > 0 ? Math.max(0, Math.min(100, Math.round((used / total) * 100))) : 0;
-    return `<div class="flow-row"><div class="flow-row-head"><span><b>${esc(label)}</b></span><span class="mono">${used} / ${total}</span></div><div class="flow-bar"><span class="flow-fill ${tone}" style="width:${pct}%"></span></div></div>`;
   }
 
   function renderIdentityEditor() {
@@ -866,7 +724,7 @@
       <div class="subhead" style="margin-bottom:12px"><div class="subhead-meta">${esc(conf.name)} · 已使用 <b class="muted">${used}</b> / ${slice.length} 格</div></div>
         <div class="slots">${slice.map((item, offset) => itemSlot(item, 'inventory', conf.start + offset, { caption: String(conf.start + offset + 1).padStart(2, '0') })).join('')}</div>
       </section>
-      
+
     </div>`;
   }
 
@@ -945,19 +803,13 @@
     const bank = BANKS.find((b) => b.key === bankSub);
     const items = p[bankSub];
     const used = items.filter((item) => item.id !== 0).length;
-    const bankNotes = {
-      bank1: '猪猪存钱罐的前四格通常存放钱币，其余格位可以放各种物品。使用 9 字节记录（ID、数量、修饰词）。',
-      bank2: '保险箱与猪猪存钱罐结构相同，也是 40 个 9 字节槽位。它不会保存物品的收藏标记。',
-      bank3: '守护者熔炉是 1.4.0.1 之后新增的存储空间，共 40 格；即使当前为空，也会完整保留槽位结构。',
-      bank4: '虚空袋的每个槽位使用 10 字节记录，额外包含收藏标记。袋子的颜色等信息保存在后面的独立字节中。'
-    };
     return `<div class="stack">
       <section class="card">
         <div class="subhead"><div><h2 class="card-title">四类存储空间</h2></div>${subTabs(BANKS, bankSub, 'set-bank-sub')}</div>
         <div class="subhead" style="margin-bottom:12px"><div class="subhead-title">${spriteImg(bank.itemId, 'page-item-icon') || icon(bank.icon)}${esc(bank.name)}</div><span class="subhead-meta">已使用 <b class="muted">${used}</b> / 40 格</span></div>
         <div class="slots">${items.map((item, i) => itemSlot(item, bankSub, i, { caption: String(i + 1).padStart(2, '0') })).join('')}</div>
       </section>
-      
+
     </div>`;
   }
 
@@ -976,7 +828,7 @@
     const p = state.player;
     return `<form class="card appearance-form" data-form="appearance" novalidate>
       <div class="card-head"><div><h2 class="card-title">角色外观</h2></div></div>
-      
+
       <div class="form-grid" style="margin-top:16px">
         <div class="field"><label for="app-hair">发型编号 <span>0 – 227</span></label><input id="app-hair" class="input mono" type="number" inputmode="numeric" min="0" max="227" value="${p.hairStyle}"></div>
         <div class="field"><label for="app-hair-dye">发色染料编号 <span>0 – 255</span></label><input id="app-hair-dye" class="input mono" type="number" inputmode="numeric" min="0" max="255" value="${p.hairDye}"><p class="hint">0 表示不使用染料；1–12 为游戏内发色染料。</p></div>
@@ -1607,21 +1459,6 @@
     return String(el.value || '');
   }
 
-  function readFlagsFromDom() {
-    const payload = {};
-    FLAG_KEYS.forEach((key) => {
-      const el = document.getElementById(`flag-${key}`);
-      if (!el) throw new Error('永久强化表单不完整。');
-      payload[key] = el.checked;
-    });
-    payload.anglerQuestsFinished = readInteger('flag-angler');
-    payload.taxMoney = readInteger('flag-tax');
-    payload.golferScoreAccumulated = readInteger('flag-golfer');
-    payload.deathsPve = readInteger('flag-deaths-pve');
-    payload.deathsPvp = readInteger('flag-deaths-pvp');
-    return payload;
-  }
-
   function readAppearanceFromDom() {
     const colors = {};
     COLOR_META.forEach((meta) => {
@@ -1642,24 +1479,6 @@
     };
   }
 
-  const COLOR_CSS_VAR = { hair: '--hair', skin: '--skin', eye: '--eye', shirt: '--shirt', undershirt: '--under', pants: '--pants', shoe: '--shoe' };
-
-  function applyPreviewColor(key, hex) {
-    const preview = document.getElementById('appearance-preview');
-    if (preview && COLOR_CSS_VAR[key]) preview.style.setProperty(COLOR_CSS_VAR[key], hex);
-    const index = COLOR_ORDER.indexOf(key);
-    const dots = document.querySelectorAll('#palette-row .palette-dot');
-    if (index >= 0 && dots[index]) dots[index].style.background = hex;
-  }
-
-  function syncVitalLimit(maxId, currentId) {
-    const maxEl = document.getElementById(maxId);
-    const currentEl = document.getElementById(currentId);
-    if (!maxEl || !currentEl) return;
-    const value = Number(maxEl.value);
-    if (Number.isFinite(value) && value >= 0) currentEl.max = String(value);
-  }
-
   function handleSubmit(event) {
     const form = event.target.closest ? event.target.closest('form[data-form]') : null;
     if (!form) return;
@@ -1675,24 +1494,6 @@
           applyUpdate('identity', { name, difficulty, team }, '身份已保存');
           break;
         }
-        case 'vitals':
-          applyUpdate('vitals', {
-            life: readInteger('vital-life'),
-            lifeMax: readInteger('vital-life-max'),
-            mana: readInteger('vital-mana'),
-            manaMax: readInteger('vital-mana-max')
-          }, '生命与魔力已保存');
-          break;
-        case 'playtime': {
-          const hours = readNumber('play-hours');
-          if (hours < 0 || hours > 100000) throw new Error('游玩时间需在 0 到 100,000 小时之间。');
-          const ticks = Math.round(hours * 36000000000);
-          applyUpdate('playtime', { ticks }, '游玩时间已保存');
-          break;
-        }
-        case 'flags':
-          applyUpdate('flags', readFlagsFromDom(), '永久强化与记录已保存');
-          break;
         case 'appearance':
           applyUpdate('appearance', readAppearanceFromDom(), '外观已保存');
           break;
@@ -1729,7 +1530,6 @@
       const hex = t.value.toUpperCase();
       const text = document.getElementById(`color-${key}-hex`);
       if (text) text.value = hex;
-      applyPreviewColor(key, hex);
       return;
     }
     if (t.matches('[data-hex-key]')) {
@@ -1740,7 +1540,6 @@
       const picker = document.querySelector(`input[type="color"][data-color-key="${key}"]`);
       if (picker) picker.value = hex;
       t.value = hex.toUpperCase();
-      applyPreviewColor(key, hex);
       return;
     }
     if (t.matches('[data-power-float]')) {
@@ -1755,11 +1554,6 @@
     if (t.id === 'modal-item-id') {
       updateItemDraftPreview();
       return;
-    }
-    if (t.id === 'vital-life-max') { syncVitalLimit('vital-life-max', 'vital-life'); return; }
-    if (t.id === 'vital-mana-max') { syncVitalLimit('vital-mana-max', 'vital-mana'); return; }
-    if (t.id === 'id-diff-0' || t.id === 'id-diff-1' || t.id === 'id-diff-2' || t.id === 'id-diff-3') {
-      /* radio changes are handled by native change event below */
     }
   }
 
@@ -2122,7 +1916,6 @@
       case 'set-bank-sub': bankSub = actionEl.dataset.sub || 'bank1'; render(); break;
       case 'open-item': openItemModal(actionEl.dataset.section, Number(actionEl.dataset.index), actionEl.dataset.loadout != null ? Number(actionEl.dataset.loadout) : undefined); break;
       case 'open-buff': openBuffModal(Number(actionEl.dataset.slot)); break;
-      case 'add-buff': openBuffList(); break;
       case 'pick-buff-slot': openBuffList(Number(actionEl.dataset.slot)); break;
       case 'open-buff-list': openBuffList(); break;
       case 'choose-buff': {
@@ -2146,9 +1939,6 @@
       case 'choose-prefix':
         selectPrefix(Number(actionEl.dataset.prefix));
         break;
-      case 'clear-prefix':
-        selectPrefix(0);
-        break;
       case 'modal-close': closeModal(); break;
       case 'modal-clear':
         if (modalState && modalState.type === 'item') {
@@ -2160,8 +1950,7 @@
           applyUpdate('buff', { slot: modalState.slot, id: 0, seconds: 0 }, '增益槽位已清空', { closeModal: true });
         }
         break;
-      case 'confirm-cancel':
-      case 'confirm-close': closeModal(); break;
+      case 'confirm-cancel': closeModal(); break;
       case 'confirm-ok': {
         const pending = confirmState;
         if (!pending) break;
@@ -2199,18 +1988,6 @@
             applyUpdate('preset', { id: 'unlockAll' }, '永久强化已全部开启');
           });
         }
-        break;
-      }
-      case 'fill-vitals': {
-        const lifeMax = document.getElementById('vital-life-max');
-        const manaMax = document.getElementById('vital-mana-max');
-        const life = document.getElementById('vital-life');
-        const mana = document.getElementById('vital-mana');
-        if (life && lifeMax) life.value = lifeMax.value;
-        if (mana && manaMax) mana.value = manaMax.value;
-        syncVitalLimit('vital-life-max', 'vital-life');
-        syncVitalLimit('vital-mana-max', 'vital-mana');
-        toast('已填入最大值，点击“保存状态”后才会写入。');
         break;
       }
       default: break;
