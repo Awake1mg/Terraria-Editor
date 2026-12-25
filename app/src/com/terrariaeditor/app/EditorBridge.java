@@ -2,7 +2,6 @@ package com.terrariaeditor.app;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.database.Cursor;
 import android.net.Uri;
@@ -12,11 +11,8 @@ import android.util.Log;
 import android.webkit.JavascriptInterface;
 
 import com.terrariaeditor.core.EditorSession;
-import com.terrariaeditor.core.PlrCodec;
 import com.terrariaeditor.core.PlrFormatException;
-import com.terrariaeditor.core.PlayerParser;
 import com.terrariaeditor.core.PlayerSave;
-import com.terrariaeditor.core.PlayerSerializer;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -27,7 +23,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

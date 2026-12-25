@@ -152,10 +152,6 @@ public final class EditorSession {
         return PlayerSerializer.serialize(player);
     }
 
-    public byte[] currentEncrypted() throws PlrFormatException {
-        return previewEncrypted();
-    }
-
     public static String sha256Hex(byte[] bytes) {
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
